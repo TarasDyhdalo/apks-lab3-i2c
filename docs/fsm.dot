@@ -1,0 +1,20 @@
+digraph G {
+  rankdir=LR; nodesep=0.45; ranksep=0.55; fontname="Liberation Sans";
+  node [shape=circle, fontname="Liberation Sans", fontsize=11, width=0.95, style=filled, fillcolor="#EAF1FB", color="#2F5597"];
+  edge [fontname="Liberation Sans", fontsize=9, color="#333333"];
+  IDLE [shape=doublecircle, label="S_IDLE"];
+  START [label="S_START"]; ADDR [label="S_ADDR"]; ACKA [label="S_ACK_A"];
+  WDATA [label="S_WDATA"]; ACKD [label="S_ACK_D"]; RDATA [label="S_RDATA"];
+  MNACK [label="S_MNACK"]; STOP [label="S_STOP"];
+  IDLE -> START [label="start=1"];
+  START -> ADDR [label="3 tick"];
+  ADDR -> ACKA [label="8 біт"];
+  ACKA -> WDATA [label="ACK, rw=0"];
+  ACKA -> RDATA [label="ACK, rw=1"];
+  ACKA -> STOP [label="NACK\nack_error=1", constraint=false];
+  WDATA -> ACKD [label="8 біт"];
+  ACKD -> STOP [label="ACK / NACK"];
+  RDATA -> MNACK [label="8 біт\nrx_valid"];
+  MNACK -> STOP [label="9-й такт"];
+  STOP -> IDLE [label="done=1"];
+}
